@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/catppuccin/go v0.3.0
-	github.com/charmbracelet/lipgloss v1.1.0
+	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/charmbracelet/log v1.0.0
 )
 
