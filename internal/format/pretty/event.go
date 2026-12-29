@@ -1,12 +1,14 @@
 package pretty
 
 import (
-	"github.com/charmbracelet/lipgloss"
+	"image/color"
+
+	"charm.land/lipgloss/v2"
 	"github.com/mroyme/dogstatsd-local/v2/internal/messages"
 )
 
 func (h *Handler) StyledEventAlertType(ev messages.DogStatsDEvent) string {
-	var fg lipgloss.AdaptiveColor
+	var fg color.Color
 	var label string
 	switch ev.AlertType {
 	case messages.EventAlertTypeError:

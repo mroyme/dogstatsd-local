@@ -2,14 +2,15 @@ package pretty
 
 import (
 	"fmt"
+	"image/color"
 	"strings"
 
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/lipgloss/v2"
 	"github.com/mroyme/dogstatsd-local/v2/internal/messages"
 )
 
 func (h *Handler) StyledMetricType(metric messages.DogStatsDMetric) string {
-	var fg lipgloss.AdaptiveColor
+	var fg color.Color
 	var label string
 	switch metric.MetricType {
 	case messages.CountMetricType:

@@ -1,12 +1,14 @@
 package pretty
 
 import (
-	"github.com/charmbracelet/lipgloss"
+	"image/color"
+
+	"charm.land/lipgloss/v2"
 	"github.com/mroyme/dogstatsd-local/v2/internal/messages"
 )
 
 func (h *Handler) StyledServiceCheckStatus(sc messages.DogStatsDServiceCheck) string {
-	var fg lipgloss.AdaptiveColor
+	var fg color.Color
 	switch sc.Status {
 	case messages.ServiceCheckOK:
 		fg = h.Theme.Green()

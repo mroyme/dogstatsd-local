@@ -5,7 +5,7 @@ import (
 	"net"
 	"sync"
 
-	"github.com/charmbracelet/log"
+	"charm.land/log/v2"
 )
 
 type Forwarder struct {

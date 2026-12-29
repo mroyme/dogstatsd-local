@@ -4,7 +4,7 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/charmbracelet/log"
+	"charm.land/log/v2"
 )
 
 type OutputHandler func(DogStatsDMessage) error
