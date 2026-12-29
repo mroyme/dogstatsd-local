@@ -1,8 +1,8 @@
 [tools]
-go = "1.27.5"
-uv = "0.14.0"
+go = "1.27"
+uv = "latest"
 gofumpt = "latest"
-golangci-lint = "2.16.0"
+golangci-lint = "2.16"
 git-lfs = "latest"
 
 [tasks.build]

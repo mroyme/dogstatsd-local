@@ -19,7 +19,7 @@ A file for [guiding coding agents](https://agents.md/).
 
 ## Code Conventions
 
-- Use the Go version declared in `go.mod` and the standard `testing` package only
+- Use at least the Go version declared in `go.mod` and the standard `testing` package only
 - Parse errors in format handlers are logged but return `nil` (never kill the pool worker)
 - `m:` field in service checks must be extracted before splitting on `|` (its value can contain pipes)
 
