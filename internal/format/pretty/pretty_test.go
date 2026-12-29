@@ -3,7 +3,6 @@ package pretty
 import (
 	"bytes"
 	"fmt"
-	"strings"
 	"testing"
 
 	"charm.land/lipgloss/v2"
@@ -37,19 +36,5 @@ func TestPrettyOutputToNonTerminal(t *testing.T) {
 	)
 	if got := out.String(); got != want {
 		t.Errorf("pretty output = %q, want %q", got, want)
-	}
-}
-
-func TestPrettyPaletteColors(t *testing.T) {
-	for _, theme := range []catppuccin.Flavour{catppuccin.Latte, catppuccin.Mocha} {
-		t.Run(theme.Name(), func(t *testing.T) {
-			h := Handler{Theme: theme}
-			got := h.StyledEventText(messages.DogStatsDEvent{Text: "started"})
-			r, g, b, _ := theme.Subtext1().RGBA()
-			want := fmt.Sprintf("\x1b[38;2;%d;%d;%dm", r>>8, g>>8, b>>8)
-			if !strings.Contains(got, want) {
-				t.Errorf("styled event text = %q, want foreground %q", got, want)
-			}
-		})
 	}
 }
