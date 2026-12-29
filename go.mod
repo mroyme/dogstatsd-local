@@ -1,6 +1,6 @@
 module github.com/mroyme/dogstatsd-local/v2
 
-go 1.27.5
+go 1.27.0
 
 require (
 	charm.land/lipgloss/v2 v2.1.2
