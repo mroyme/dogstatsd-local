@@ -8,8 +8,10 @@ import (
 	"sync"
 	"time"
 
+	"charm.land/lipgloss/v2"
+	"charm.land/log/v2"
 	catppuccin "github.com/catppuccin/go"
-	"github.com/charmbracelet/log"
+	"github.com/charmbracelet/colorprofile"
 	"github.com/mroyme/dogstatsd-local/v2/internal/format"
 	"github.com/mroyme/dogstatsd-local/v2/internal/format/json"
 	"github.com/mroyme/dogstatsd-local/v2/internal/format/pretty"
@@ -58,9 +60,9 @@ func main() {
 	case "raw":
 		formatHandler = &raw.Handler{Logger: logger}
 	default:
-		theme := &pretty.CatppuccinAdaptiveTheme{
-			Light: catppuccin.Latte,
-			Dark:  catppuccin.Mocha,
+		theme := catppuccin.Mocha
+		if lipgloss.Writer.Profile > colorprofile.ASCII && !lipgloss.HasDarkBackground(os.Stdin, os.Stdout) {
+			theme = catppuccin.Latte
 		}
 		formatHandler = &pretty.Handler{
 			Logger:     logger,
@@ -131,10 +133,17 @@ func getLogger(debug bool) *log.Logger {
 		logTimeFormat = time.RFC3339
 	}
 
-	return log.NewWithOptions(os.Stderr, log.Options{
+	logger := log.NewWithOptions(os.Stderr, log.Options{
 		Level:           logLevel,
 		ReportCaller:    logReportCaller,
 		ReportTimestamp: true,
 		TimeFormat:      logTimeFormat,
 	})
+	// Keep the original four-character level labels in text output.
+	styles := log.DefaultStyles()
+	for level, style := range styles.Levels {
+		styles.Levels[level] = style.UnsetWidth().MaxWidth(4)
+	}
+	logger.SetStyles(styles)
+	return logger
 }

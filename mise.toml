@@ -2,6 +2,7 @@
 go = "1.27"
 uv = "latest"
 gofumpt = "latest"
+golangci-lint = "2.16"
 git-lfs = "latest"
 
 [tasks.build]

@@ -5,7 +5,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/charmbracelet/log"
+	"charm.land/log/v2"
 )
 
 func TestHandlerDispatchesMessages(t *testing.T) {
